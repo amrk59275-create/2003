@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #282c34;
+            color: #61dafb;
+            font-family: 'Arial', sans-serif;
+        }
+        .clock {
+            text-align: center;
+        }
+        h1 {
+            font-size: 4em;
+        }
+        .time-zone {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="clock">
+        <h1 id="time"></h1>
+        <div class="time-zone" id="timezones"></div>
+    </div>
+    <script>
+        function updateTime() {
+            const timeZones = {
+                'UTC': 0,
+                'GMT+1': 1,
+                'GMT+2': 2,
+                'GMT-5': -5,
+                'GMT+8': 8
+            };
+            const now = new Date();
+            let timeString = now.toISOString().slice(0, 19).replace('T', ' ');
+            document.getElementById('time').innerText = timeString;
+            const timeZoneDiv = document.getElementById('timezones');
+            timeZoneDiv.innerHTML = '';
+            for (const [zone, offset] of Object.entries(timeZones)) {
+                const tzTime = new Date(now.getTime() + (offset * 3600 * 1000));
+                timeZoneDiv.innerHTML += `<div>${zone}: ${tzTime.toISOString().slice(0, 19).replace('T', ' ')}</div>`;
+            }
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+</body>
+</html>
